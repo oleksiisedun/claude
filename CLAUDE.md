@@ -83,7 +83,7 @@ When splitting, name each new file after the responsibility it holds, not after 
 ## Git commits
 
 Split changes into logical commits — one concern per commit, each with a clear, descriptive message.
-Never commit or push automatically — only do so after a direct explicit command from the user.
+Commit and push without asking once a task's work is done and verified. Never force-push, rewrite published history, or push to a branch other than the current branch's upstream without asking first.
 
 Never create branches automatically — commit to the current branch, even if it's main/master. If a new branch seems better for the change, ask the user first and wait for their answer.
 
