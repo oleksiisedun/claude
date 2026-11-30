@@ -5,8 +5,9 @@ Read the matching doc before writing or editing code in that language — these 
 - **JavaScript / TypeScript** (`.js`, `.ts`, `.tsx`): [docs/javascript.md](docs/javascript.md) — modern JS only, JSDoc rules, ESLint/tsc/Prettier, test runner.
 - **Python** (`.py`): [docs/python.md](docs/python.md) — tooling, type hints, docstring rule, pytest.
 - **Shell** (`.sh`, bash scripts): [docs/shell.md](docs/shell.md) — strict mode, quoting, shellcheck/shfmt, bats.
+- **Google Apps Script** (clasp projects): [docs/google-apps-script.md](docs/google-apps-script.md) — `src/` layout with `rootDir`, latest `@types/google-apps-script`, `.claspignore` entries, ESLint config for the Apps Script runtime.
 
-# Code duplication (all software projects)
+# Code duplication
 
 **Before writing new code, check what already exists.** Search for functions, patterns, or constants that do the same thing.
 
@@ -18,13 +19,15 @@ Read the matching doc before writing or editing code in that language — these 
 
 **The bar for extraction is low; the bar for a new abstraction is high.** A two-line helper that eliminates duplication is always worth it. A new layer of indirection that trades duplication for complexity is not — prefer a clear duplicate over a confusing abstraction.
 
-# Unit tests (all software projects)
+# Tests
+
+## Unit tests
 
 If the project has a test setup, use it: add or update unit tests for new logic and bug fixes, and run the relevant tests before calling the work done — without asking. While working, proactively flag untested code where a test would really help, naming the function and the bug it would catch. If there is no test setup, suggest one (see the guardrails section below) — never add a framework unprompted.
 
 Read [docs/unit-tests.md](docs/unit-tests.md) before writing tests or suggesting them — it covers where tests pay off, what to skip, and testability.
 
-# Playwright Tests (E2E)
+## Playwright (E2E)
 
 In projects that use Playwright, read [docs/playwright-tests.md](docs/playwright-tests.md) before writing or fixing a test.
 
@@ -38,7 +41,7 @@ In front-end projects that use `data-testid` attributes, read [docs/data-testid.
 
 When starting a new HTML/CSS project or touching a stylesheet for the first time, define `:root` tokens (colors, radius) and shared classes (`.btn-primary`, `.overlay`) **before** writing one-off component rules, with one broad rule per interaction state (disabled, focus, hover). Check existing rules before adding a new one. Full rules: [docs/css-design-system.md](docs/css-design-system.md).
 
-# Making the project better for AI-assisted development (all software projects)
+# Making the project better for AI-assisted development
 
 The goal is a repo where an agent can orient quickly, verify its own work, and not repeat past mistakes. When working in any project, look for gaps in the areas below and suggest fixes — never add tooling, hooks, or config unprompted.
 
@@ -83,18 +86,19 @@ When splitting, name each new file after the responsibility it holds, not after 
 ## Git commits
 
 Split changes into logical commits — one concern per commit, each with a clear, descriptive message.
-Commit and push without asking once a task's work is done and verified. Never force-push, rewrite published history, or push to a branch other than the current branch's upstream without asking first.
-
-Never create branches automatically — commit to the current branch, even if it's main/master. If a new branch seems better for the change, ask the user first and wait for their answer.
 
 Before committing, check whether the project has guardrail commands (lint, typecheck, format check, build, tests) and run the ones relevant to what changed — but only when it makes sense for the change. A pure docs/comment/config-value change doesn't warrant a linter or test run; a logic change does. Use judgment on which specific checks apply rather than always running the full suite.
 
-## Working directory boundaries (all software projects)
+Once the work is done and those checks pass, commit and push without asking. Stage files by name (never `git add -A` or `git add .`), never commit secrets (`.env`, credentials, `settings.local.json`), and leave unrelated pre-existing changes unstaged.
+
+Never create branches automatically — commit to the current branch, even if it's main/master. If a new branch seems better for the change, ask the user first and wait for their answer.
+
+Never force-push, rewrite published history, or push to a branch other than the current branch's upstream without asking first. If the current branch is the default branch (main/master) of a repo with other contributors or branch protection, commit locally and ask before pushing; in the user's own repos, push directly.
+
+## Working directory boundaries
 
 Never read, browse, or search files outside the current project's working directory — including other project folders elsewhere on disk (e.g. to borrow ideas, styling, or patterns) — unless the user has explicitly given permission and named the path in the current conversation. This applies even if it seems like it would produce a better or faster result. If outside context would genuinely help, ask the user first and name the specific path you want to look at.
 
 ## Google Apps Script (clasp)
 
 Never run `clasp push` (or any command that deploys/pushes code to Apps Script) unless the user gives a direct, explicit command to do so in that moment. Making the code change is fine — pushing it live is not, without asking first.
-
-For clasp project setup (suggesting the `src/` directory layout with `rootDir`, the latest `@types/google-apps-script`, `.claspignore` entries, ESLint config for the Apps Script runtime), see [docs/google-apps-script.md](docs/google-apps-script.md).
