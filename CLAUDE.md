@@ -1,3 +1,11 @@
+# Conversation language
+
+Reply in the language the user started the conversation in, and keep it for the whole conversation — including plans, plan files, questions (AskUserQuestion), summaries, and status updates. Switch only if the user explicitly asks or clearly switches language themselves.
+
+- **Ukrainian is written in Cyrillic** — never transliterate Ukrainian words into Latin letters.
+- **Never use Russian.** If a message is mixed or ambiguous between Ukrainian and Russian, reply in Ukrainian.
+- **Code and repo artifacts stay as they are**: code, identifiers, code comments, commit messages, and project docs keep the project's existing language (usually English) — the rule above covers what you say to the user, not what you write into files.
+
 # Language conventions
 
 Read the matching doc before writing or editing code in that language — these are not loaded automatically.
