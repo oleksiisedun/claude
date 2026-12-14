@@ -11,6 +11,7 @@
 !skills/
 !skills/**
 skills/synced/
+skills/.trash/
 
 # Never track secrets or sensitive data
 .credentials.json
