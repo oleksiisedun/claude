@@ -12,7 +12,7 @@ Audit the **current project** against the user's global `~/.claude/CLAUDE.md` an
 ## Hard limits (from the global CLAUDE.md — they apply to this skill)
 
 - Audit only the current working directory. Never read other projects on disk, even for inspiration.
-- Never commit or push. Never run deploy/publish commands (`clasp push`, `npm publish`, etc.).
+- Never run deploy/publish commands (`clasp push`, `npm publish`, etc.). Commit and push only after Phase 5, as the global CLAUDE.md "Git commits" section says (see Phase 5).
 - Never install tooling, a test framework, or a new file *unprompted* — these are **suggestions in the report**; they are applied only when the user approves that specific item.
 - Never suggest a pre-commit hook or CI config in the report, even though the global CLAUDE.md's guardrails section mentions wiring one — that decision is out of scope for this skill.
 - During the audit, don't run Playwright tests without asking first. Tests you write in Phase 5 follow `docs/playwright-tests.md`.
@@ -124,4 +124,4 @@ Apply only what the user approved (resolve the IDs they give against the report)
   | Machine-checkable guardrails | D | B |
   ```
 - If edits change architecture, conventions, or setup, update README/CLAUDE.md per the "Keep CLAUDE.md and README current" section.
-- Do **not** commit. If the user later asks, split into logical commits per the Git commits rules.
+- Once the approved changes are applied and the checks pass, commit and push without asking, following the global CLAUDE.md "Git commits" rules: logical commits (one concern each), files staged by name, no secrets, current branch only, no force-push. Don't commit when nothing was applied or a check failed — report that instead. Bump the version first if the project's own CLAUDE.md requires it.

@@ -30,7 +30,7 @@ Bring a feature branch up to date with an updated main/master branch by merging 
    git merge origin/<default-branch>
    ```
 
-6. **If the merge completes cleanly** (no conflicts), report success to the user and mention the branch is now caught up. Ask before pushing — pushing affects the shared remote, so confirm first: `git push`.
+6. **If the merge completes cleanly** (no conflicts), report success to the user and mention the branch is now caught up. Then push without asking, per the global CLAUDE.md "Git commits" rules: `git push`.
 
 7. **If the merge produces conflicts:**
    - Run `git status` to list the conflicting files.
@@ -40,7 +40,7 @@ Bring a feature branch up to date with an updated main/master branch by merging 
    - Show the user each resolved file with a one-line summary of how it was resolved, plus the check results, and ask before committing. Resolutions are your judgment calls — the user's request to sync doesn't cover them.
    - On approval, complete the merge with `git commit` (Git pre-fills a merge commit message — keep it as-is unless the user wants to customize it) or `git merge --continue`.
    - Do not use `git merge --abort` unless the user explicitly asks to cancel the sync — it discards the merge in progress.
-   - After the merge commit is made, ask before pushing, same as step 6.
+   - After the merge commit is made, push without asking, same as step 6.
 
 ## Notes
 

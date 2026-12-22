@@ -138,7 +138,7 @@ After outputting the quality report, ask the user for confirmation before updati
 
 After user approval, apply changes using the Edit tool. Preserve existing tone, structure, and any project-specific sections (badges, sponsors, etc.) — don't impose a template wholesale onto a README that already has a working structure.
 
-**After applying, validate** — run `python3 ~/.claude/skills/readme-md-improver/scripts/check_md_links.py` from the repo root (add `--original <saved copy of the old README>` after a split, saved *before* editing). It checks every relative link and heading anchor across README.md and `docs/**/*.md` and reports any original line that disappeared. Fix anything unexpected before presenting the result, and report the counts. Do not commit unless the user asks; when they do, split logically (README + new docs, then any CLAUDE.md change).
+**After applying, validate** — run `python3 ~/.claude/skills/readme-md-improver/scripts/check_md_links.py` from the repo root (add `--original <saved copy of the old README>` after a split, saved *before* editing). It checks every relative link and heading anchor across README.md and `docs/**/*.md` and reports any original line that disappeared. Fix anything unexpected before presenting the result, and report the counts. Then commit and push as the global CLAUDE.md "Git commits" section says, splitting logically (README + new docs, then any CLAUDE.md change).
 
 If no README exists at all, do not create one silently — confirm with the user first, then use a template from [references/templates.md](references/templates.md) as a starting point, filled in from the actual codebase.
 
