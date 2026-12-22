@@ -82,7 +82,9 @@
 
 **5 points**: Partial (e.g. test command only)
 
-**0 points**: Missing where clearly needed, or N/A for a project that doesn't take contributions (score as 10 if genuinely not applicable — don't penalize a private/personal repo for lacking a CONTRIBUTING flow)
+**0 points**: Missing where clearly needed
+
+If the project doesn't take contributions, score 10 — don't penalize a private/personal repo for lacking a CONTRIBUTING flow.
 
 ## Assessment Process
 

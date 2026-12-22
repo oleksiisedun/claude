@@ -76,7 +76,7 @@ graph TD
 ```
 ```
 
-Keep node labels short — use `\n` for a second line instead of one long label. Group related pieces with `subgraph`.
+Keep node labels short — use `<br>` for a second line instead of one long label. Group related pieces with `subgraph`.
 
 For a single-file script or trivial project, skip the diagram — a one-line description is enough:
 

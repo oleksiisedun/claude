@@ -48,7 +48,7 @@ which the API layer reads back for status queries.
 
 ```mermaid
 graph TD
-  CLI["CLI\n(src/cli.ts)"] --> Scheduler
+  CLI["CLI<br>(src/cli.ts)"] --> Scheduler
 
   subgraph Core
     Scheduler

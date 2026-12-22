@@ -63,4 +63,4 @@ If the project's CLAUDE.md lists its docs or says where config/reference lives, 
 
 ## Commits
 
-Never commit unprompted. When the user asks, split logically: README + new docs in one commit, CLAUDE.md pointer in another (and separate any unrelated README fixes if the working tree allows).
+Commit as the global CLAUDE.md "Git commits" section says, split logically: README + new docs in one commit, the CLAUDE.md pointer in another (and separate any unrelated README fixes if the working tree allows).

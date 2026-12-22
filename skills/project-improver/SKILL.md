@@ -5,7 +5,7 @@ description: Review a whole project against the user's global CLAUDE.md conventi
 
 # Project Improver
 
-Audit the **current project** against the user's global `~/.claude/CLAUDE.md` and report where it falls short. The global CLAUDE.md is the single source of truth — this skill only says *how to audit*, never restates the rules. That keeps it correct when the rules change. The one deliberate exception is the pre-commit/CI limit under "Hard limits" below, which narrows the global guardrails rule for this skill only.
+Audit the **current project** against the user's global `~/.claude/CLAUDE.md` and report where it falls short. The global CLAUDE.md is the single source of truth — this skill only says *how to audit*, never restates the rules. That keeps it correct when the rules change. The deliberate exceptions are the pre-commit/CI and Playwright limits under "Hard limits" below, which narrow the global rules for this skill only.
 
 **Read-only until the user approves.** Produce the report first; change nothing before the user picks what to apply.
 
@@ -15,7 +15,7 @@ Audit the **current project** against the user's global `~/.claude/CLAUDE.md` an
 - Never commit or push. Never run deploy/publish commands (`clasp push`, `npm publish`, etc.).
 - Never install tooling, a test framework, or a new file *unprompted* — these are **suggestions in the report**; they are applied only when the user approves that specific item.
 - Never suggest a pre-commit hook or CI config in the report, even though the global CLAUDE.md's guardrails section mentions wiring one — that decision is out of scope for this skill.
-- Never run Playwright tests without asking first (see `docs/playwright-tests.md`).
+- During the audit, don't run Playwright tests without asking first. Tests you write in Phase 5 follow `docs/playwright-tests.md`.
 
 ## Workflow
 
