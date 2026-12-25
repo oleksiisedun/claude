@@ -71,7 +71,7 @@ After completing any code edits, check whether the changes affect the README or 
 
 If the project has no CLAUDE.md or no README, suggest adding one.
 
-When creating a new README, or adding/rewriting an "Architecture" section, suggest a short prose paragraph plus a Mermaid `graph TD` diagram (in README.md, never CLAUDE.md). Check every label against Mermaid's grammar pitfalls before finalizing: [docs/readme-mermaid.md](docs/readme-mermaid.md).
+When creating a new README, or adding/rewriting an "Architecture" section, suggest a short prose paragraph plus a Mermaid `graph TD` diagram (in README.md or `docs/`, never CLAUDE.md). Check every label against Mermaid's grammar pitfalls before finalizing: [docs/readme-mermaid.md](docs/readme-mermaid.md).
 
 ## Docs, splitting and ADRs
 
